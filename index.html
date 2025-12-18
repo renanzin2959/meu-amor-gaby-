@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para o Meu Amor ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonte romântica -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px;
+    text-align: center;
+}
+
+section.active {
+    display: flex;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.1em;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff5e78;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3e5f;
+}
+
+/* Cartões */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    max-width: 500px;
+    width: 100%;
+    justify-items: center;
+    margin-top: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.25);
+    padding: 18px;
+    border-radius: 15px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 160px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.35);
+}
+
+/* Corações */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: rise 5s linear infinite;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<!-- MÚSICA ROMÂNTICA DE FUNDO -->
+<iframe id="ytplayer" 
+    type="text/html" 
+    width="0" height="0"
+    src="https://www.youtube.com/embed/ikbBQ6c6xSY?autoplay=1&loop=1&playlist=ikbBQ6c6xSY&controls=0&mute=0"
+    frameborder="0" allow="autoplay">
+</iframe>
+<body>
+
+<!-- TELA INICIAL -->
+<section class="active">
+    <h1 id="typing"></h1>
+    <button onclick="next()">Continuar ❤️</button>
+</section>
+
+<!-- FRASES -->
+<section>
+    <p>Eu não tenho palavras pra te descrever, talvez não exista nem no dicionário algo que te defina</p>
+    <button onclick="next()">→</button>
+</section>
+
+<section>
+    <p>Agradeço todos os dias por ter te encontrado, você foi um presente de Deus meu amor</p>
+    <button onclick="next()">→</button>
+</section>
+
+<section>
+    <p>A distância entre nós pode ser grande, mas nunca vai ser maior que o amor que tenho por você ❤️❤️</p>
+    <button onclick="next()">→</button>
+</section>
+
+<section>
+    <p>A melhor parte do meu dia, é falar com você o dia todo, seja sobre qualquer assunto</p>
+    <button onclick="next()">→</button>
+</section>
+
+<section>
+    <p>Você faz o meu dia melhor só por estar próxima</p>
+    <button onclick="next()">Continuar 💕</button>
+</section>
+
+<!-- O QUE EU AMO EM VOCÊ -->
+<section>
+    <h2>O que eu amo em você 💌</h2>
+    <div class="cards">
+        <div class="card">Seu sorriso</div>
+        <div class="card">Seu jeito</div>
+        <div class="card">Seu carinho</div>
+        <div class="card">Sua voz</div>
+        <div class="card">Seu cabelo</div>
+        <div class="card">Seu cheiro</div>
+        <div class="card">Seu jeitinho</div>
+        <div class="card">Seu olhar</div>
+        <div class="card">Sua risada</div>
+    </div>
+    <button onclick="next()">Clique 💖</button>
+</section>
+
+<!-- CARTA FINAL -->
+<section>
+    <h2>💕</h2>
+    <p>
+        Isso é só uma surpresa simples, nada comparado a tudo que você representa pra mim,
+        e ao tanto que você é uma menina incrível, não tenho palavras pra falar de você,
+        pois nada nunca é suficiente pra te descrever, você é perfeita meu amor! ❤️❤️
+    </p>
+    <button onclick="final()">Clique aqui ❤️</button>
+</section>
+
+<script>
+let sections = document.querySelectorAll("section");
+let index = 0;
+
+function next() {
+    sections[index].classList.remove("active");
+    index++;
+    sections[index].classList.add("active");
+}
+
+// Texto digitando
+let text = "Oii, meu amor! Fiz isso aqui especialmente só pra você…";
+let i = 0;
+let typing = document.getElementById("typing");
+
+function type() {
+    if (i < text.length) {
+        typing.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 70);
+    }
+}
+type();
+
+// Corações finais
+function final() {
+    alert("Obrigado por ser tão incrível, meu amor! ❤️");
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
